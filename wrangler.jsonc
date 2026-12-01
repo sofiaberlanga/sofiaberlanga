@@ -1,0 +1,15 @@
+// Configuración de Cloudflare para la web de Sofía Berlanga.
+// La web (HTML, imágenes y vídeo) está en la carpeta "public".
+{
+  "name": "sofiaberlanga",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [
+    { "pattern": "sofiaberlanga.com", "custom_domain": true }
+  ],
+  "workers_dev": true,
+  "previews": {}
+}
