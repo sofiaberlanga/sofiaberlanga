@@ -882,8 +882,9 @@ section.art-hero{padding-bottom:0}
 .art-cta h2{color:var(--blanco);font-size:clamp(1.3rem,2vw,1.65rem);margin:0 0 10px}
 .art-cta p{margin:0 0 24px;max-width:560px}
 .art-cta .acciones{display:flex;gap:12px;flex-wrap:wrap}
-.art-cta .btn--ghost{color:var(--blanco);border-color:var(--rosa-arena)}
-.art-cta .btn--ghost:hover{background:var(--blanco);color:var(--mauve-hondo)}
+.art-cta .btn--ghost,.blog-sigue .btn--ghost{color:var(--blanco);border-color:var(--rosa-arena)}
+.blog-sigue .acciones{display:flex;gap:12px;flex-wrap:wrap}
+.art-cta .btn--ghost:hover,.blog-sigue .btn--ghost:hover{background:var(--blanco);color:var(--mauve-hondo)}
 .autora{display:flex;gap:22px;align-items:center;margin-top:44px;padding-top:34px;border-top:1px solid var(--arena)}
 .autora img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 18%;flex:none}
 .autora .autora-nombre{font-family:var(--serif);font-size:1.2rem;color:var(--tinta)}
@@ -1018,9 +1019,12 @@ section.art-hero{padding-bottom:0}
     <div class="blog-sigue reveal">
       <div>
         <h2>¿Te has reconocido en algo?</h2>
-        <p>Si quieres hablarlo, la primera llamada es gratuita y dura 30 minutos.</p>
+        <p>Si quieres hablarlo, reserva una llamada gratuita de 30 minutos o escríbeme con tus dudas.</p>
       </div>
-      <a class="btn btn--light" href="https://calendly.com/sofiaberlanga/llamadagratuita" target="_blank" rel="noopener" data-cta>Reserva tu llamada</a>
+      <div class="acciones">
+        <a class="btn btn--light" href="https://calendly.com/sofiaberlanga/llamadagratuita" target="_blank" rel="noopener" data-cta>Reserva tu llamada</a>
+        <a class="btn btn--ghost" href="/#contacto">Pregúntame tus dudas</a>
+      </div>
     </div>
   </div></section>
 </main>
