@@ -899,6 +899,40 @@ section.art-hero{padding-bottom:0}
   .tabla td:nth-of-type(1)::before{content:"Terapia"}
   .tabla td:nth-of-type(2)::before{content:"Coaching";color:var(--mauve-hondo)}
 }
+
+/* ---------- Blog: índice numerado ---------- */
+.indice{list-style:none;margin:0;padding:0;border-top:1px solid var(--tinta)}
+.indice li{border-bottom:1px solid var(--arena)}
+.indice a,.indice .pronto{display:grid;grid-template-columns:90px 1fr auto;gap:8px 32px;align-items:start;padding:30px 0;text-decoration:none;color:var(--tinta)}
+.indice .n{font-family:var(--serif);font-style:italic;font-size:2.1rem;line-height:1;color:var(--mauve-pastel);transition:color .25s}
+.indice .cat{display:block;font-family:var(--sans);font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mauve-hondo);margin-bottom:8px}
+.indice h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.2rem,1.8vw,1.5rem);line-height:1.25;letter-spacing:-.01em;margin:0 0 8px;text-transform:none}
+.indice p{margin:0;color:var(--cacao);font-size:.93rem;line-height:1.6;max-width:640px}
+.indice .ir{align-self:center;font-family:var(--sans);font-weight:700;font-size:.84rem;color:var(--mauve-hondo);white-space:nowrap;display:flex;gap:8px;align-items:center}
+.indice .ir span{transition:transform .2s}
+.indice a:hover .n{color:var(--mauve-hondo)}
+.indice a:hover .ir span{transform:translateX(4px)}
+.indice a:hover h2{color:var(--mauve-hondo)}
+.indice .pronto .n{color:var(--arena)}
+.indice .pronto h2{color:var(--cacao)}
+.indice .pronto p{color:var(--mauve-medio)}
+.indice .pronto .ir{color:var(--mauve-claro);font-weight:400;font-style:italic}
+@media (max-width:680px){
+  .indice a,.indice .pronto{grid-template-columns:52px 1fr;gap:6px 14px;padding:24px 0}
+  .indice .n{font-size:1.6rem}
+  .indice .ir{grid-column:2;align-self:start;margin-top:6px}
+}
+
+/* ---------- Artículo: extras ---------- */
+.prisa{background:var(--lino);border-radius:18px;padding:22px 26px;margin:22px 0 6px}
+.prisa .t{font-family:var(--sans);font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mauve-hondo);margin:0 0 10px}
+.prisa ul{list-style:none;margin:0;padding:0;counter-reset:p}
+.prisa li{position:relative;padding-left:30px;margin:8px 0;color:var(--cacao);font-size:.93rem;line-height:1.6;counter-increment:p}
+.prisa li::before{content:counter(p);position:absolute;left:0;top:0;font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--mauve-hondo)}
+.pregunta{margin:48px 0 0;padding:34px 0 6px;border-top:1px solid var(--arena);text-align:center}
+.pregunta .t{font-style:normal;max-width:none;font-family:var(--sans);font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mauve-hondo);margin:0 0 14px}
+.pregunta p{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,1.9vw,1.5rem);line-height:1.45;color:var(--tinta);max-width:620px;margin:0 auto}
+.pregunta .pausa{display:block;width:9px;height:9px;border-radius:50%;background:var(--mauve-pastel);margin:22px auto 0}
 </style>
 </head>
 <body>
@@ -940,6 +974,7 @@ section.art-hero{padding-bottom:0}
   </div></section>
   <section class="art-cuerpo"><div class="wrap">
     <p class="art-entrada">Es una de las preguntas que más me hacen en la primera llamada. Y tiene todo el sentido: en los dos casos hablas con alguien que te escucha sin juzgarte y que te ayuda a entenderte mejor. Pero no sirven para lo mismo, y elegir bien te ahorra tiempo, dinero y la sensación de que «no me ha funcionado».</p>
+    <aside class="prisa"><p class="t">Si tienes prisa</p><ul><li>La terapia cuida tu salud mental. El coaching te acompaña a conocerte y a avanzar desde ahí.</li><li>El coaching tiene sentido cuando algo de tu trabajo te pesa, pero tienes energía para hacer cambios.</li><li>Si el malestar no te deja hacer vida normal, empieza por un profesional de la psicología sanitaria o clínica.</li></ul></aside>
     <div class="prosa">
 
 <h2>La diferencia, en pocas palabras</h2>
@@ -991,6 +1026,8 @@ section.art-hero{padding-bottom:0}
 <p>Soy graduada en Psicología, y eso me ayuda a entender lo que hay detrás de lo que te pasa y a darme cuenta de cuándo algo va más allá del coaching. Pero lo que ofrezco es coaching, no terapia. Por eso, la primera llamada sirve para esto: me cuentas qué te está pasando y vemos si un proceso de coaching es lo que necesitas ahora. Si creo que te ayudaría más otro tipo de profesional, te lo diré con honestidad.</p>
 
     </div>
+    <aside class="pregunta"><p class="t">Una pregunta para ti</p><p>Si escuchas cómo te sientes estos días, ¿qué necesitas: cuidar algo que duele, o conocerte y crecer desde donde estás?</p><span class="pausa"></span></aside>
+
     <aside class="art-cta">
       <h2>¿Todavía tienes dudas?</h2>
       <p>Hablémoslo. Puedes reservar una llamada gratuita de 30 minutos o escribirme y te resuelvo las dudas que tengas.</p>
