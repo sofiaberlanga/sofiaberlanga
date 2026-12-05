@@ -793,26 +793,27 @@ h2{line-height:1.06}
 @media (prefers-reduced-motion: reduce){ .frase-puente .fd-b{opacity:1;background-size:100% 1.5px;transition:none} }
 </style>
 <style id="estilos-instagram">
-.ig{background:var(--lino);padding:clamp(64px,8vw,110px) 0}
-.ig-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,72px);align-items:center}
-.ig-texto h2{margin-bottom:16px}
-.ig-texto p{color:var(--cacao);max-width:420px;margin:0 0 28px}
-.ig-btn{gap:10px}
-.ig-btn svg{width:20px;height:20px}
-.ig-posts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.ig-post{position:relative;display:block;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:var(--crema)}
+.ig{background:var(--crema);padding:clamp(44px,5vw,64px) 0;border-top:1px solid var(--linea)}
+.ig-cab{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.ig-cab .eyebrow{margin:0}
+.ig-usuario{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--mauve-hondo);text-decoration:none}
+.ig-usuario:hover{text-decoration:underline}
+.ig-posts{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.ig-post{position:relative;display:block;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:var(--lino)}
 .ig-post img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
 .ig-post:hover img{transform:scale(1.04)}
-.ig-post.ejemplo{display:grid;place-items:center;text-align:center;font-family:var(--serif);font-style:italic;font-size:.95rem;color:var(--mauve-hondo);border:1px dashed var(--mauve-pastel);background:var(--crema)}
-.ig-post.ejemplo:nth-child(2n){background:var(--rosa-arena);border-color:var(--rosa-arena);color:var(--cacao)}
-.ig-post.ejemplo:nth-child(3n){background:var(--mauve-hondo);border-color:var(--mauve-hondo);color:var(--lino)}
-.ig-post.ejemplo span{display:block;padding:0 10px}
-.ig-post.ejemplo small{display:block;font-family:var(--sans);font-style:normal;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-top:6px}
+.ig-post.ejemplo{display:grid;place-items:center;text-align:center;font-family:var(--serif);font-style:italic;font-size:.85rem;line-height:1.25;color:var(--mauve-hondo);background:var(--lino)}
+.ig-post.ejemplo:nth-child(3n+2){background:var(--rosa-arena);color:var(--cacao)}
+.ig-post.ejemplo:nth-child(3n){background:var(--mauve-hondo);color:var(--lino)}
+.ig-post.ejemplo span{display:block;padding:0 8px}
 .ig-posts:empty{display:none}
-@media (max-width:860px){
-  .ig-grid{grid-template-columns:1fr}
-  .ig-posts{gap:8px}
-  .ig-post{border-radius:10px}
+.ig-pie{display:flex;justify-content:center;margin-top:26px}
+.ig-btn{gap:10px}
+.ig-btn svg{width:19px;height:19px}
+@media (max-width:760px){
+  .ig-posts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;scrollbar-width:none}
+  .ig-posts::-webkit-scrollbar{display:none}
+  .ig-post{flex:0 0 31%;scroll-snap-align:start;border-radius:8px}
 }
 </style>
 </head>
@@ -1054,14 +1055,15 @@ h2{line-height:1.06}
   <!-- 11 · INSTAGRAM
        Se configura en CONFIG.instagram (al final del archivo). -->
   <section class="ig" id="instagram">
-    <div class="wrap ig-grid">
-      <div class="ig-texto reveal">
+    <div class="wrap">
+      <div class="ig-cab reveal">
         <div class="eyebrow">Instagram</div>
-        <h2>Sigamos la conversación <em>en Instagram.</em></h2>
-        <p>Comparto reflexiones, preguntas y pequeñas herramientas para vivir tu trabajo de otra manera.</p>
-        <a class="btn btn--ghost ig-btn" href="https://www.instagram.com/sofiaberlanga_/" target="_blank" rel="noopener" data-ig-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span>@<span data-ig-usuario>sofiaberlanga_</span></span></a>
+        <a class="ig-usuario" href="https://www.instagram.com/sofiaberlanga_/" target="_blank" rel="noopener" data-ig-link>@<span data-ig-usuario>sofiaberlanga_</span></a>
       </div>
       <div class="ig-posts reveal" id="igPosts" aria-label="Últimas publicaciones de Instagram"></div>
+      <div class="ig-pie reveal">
+        <a class="btn btn--ghost ig-btn" href="https://www.instagram.com/sofiaberlanga_/" target="_blank" rel="noopener" data-ig-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span>Sígueme en Instagram</span></a>
+      </div>
     </div>
   </section>
 </main>
@@ -1406,7 +1408,7 @@ iniciarPagina();
   var caja = document.getElementById('igPosts');
   function ejemplo(){
     var t = ['Reflexión', 'Pregunta para ti', 'Herramienta', 'Detrás de las sesiones', 'Del blog', 'Reflexión'];
-    caja.innerHTML = t.map(function(x){ return '<div class="ig-post ejemplo"><span>' + x + '<small>Publicación de ejemplo</small></span></div>'; }).join('');
+    caja.innerHTML = t.map(function(x){ return '<div class="ig-post ejemplo"><span>' + x + '</span></div>'; }).join('');
   }
   if (!cfg.feedBehold){ if (document.querySelector('meta[name="borrador"]')) ejemplo(); return; }
   fetch('https://feeds.behold.so/' + cfg.feedBehold).then(function(r){ return r.json(); }).then(function(d){
