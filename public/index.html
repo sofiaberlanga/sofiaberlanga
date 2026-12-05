@@ -807,6 +807,12 @@ h2{line-height:1.06}
 .ig-post.ejemplo:nth-child(3n){background:var(--mauve-hondo);color:var(--lino)}
 .ig-post.ejemplo span{display:block;padding:0 8px}
 .ig-posts:empty{display:none}
+.ig-frase{display:none}
+/* Sin publicaciones conectadas: una sola franja con texto y botón */
+.ig--sin-feed .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}
+.ig--sin-feed .ig-cab{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:6px 18px;margin:0}
+.ig--sin-feed .ig-frase{display:block;flex-basis:100%;margin:4px 0 0;color:var(--cacao);max-width:560px}
+.ig--sin-feed .ig-pie{margin:0}
 .ig-pie{display:flex;justify-content:center;margin-top:26px}
 .ig-btn{gap:10px}
 .ig-btn svg{width:19px;height:19px}
@@ -1058,11 +1064,12 @@ h2{line-height:1.06}
     <div class="wrap">
       <div class="ig-cab reveal">
         <div class="eyebrow">Instagram</div>
-        <a class="ig-usuario" href="https://www.instagram.com/sofiaberlanga_/" target="_blank" rel="noopener" data-ig-link>@<span data-ig-usuario>sofiaberlanga_</span></a>
+        <a class="ig-usuario" href="https://www.instagram.com/sofiaberlanga/" target="_blank" rel="noopener" data-ig-link>@<span data-ig-usuario>sofiaberlanga</span></a>
+        <p class="ig-frase">Reflexiones, preguntas y pequeñas herramientas para vivir tu trabajo de otra manera.</p>
       </div>
       <div class="ig-posts reveal" id="igPosts" aria-label="Últimas publicaciones de Instagram"></div>
       <div class="ig-pie reveal">
-        <a class="btn btn--ghost ig-btn" href="https://www.instagram.com/sofiaberlanga_/" target="_blank" rel="noopener" data-ig-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span>Sígueme en Instagram</span></a>
+        <a class="btn btn--ghost ig-btn" href="https://www.instagram.com/sofiaberlanga/" target="_blank" rel="noopener" data-ig-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span>Sígueme en Instagram</span></a>
       </div>
     </div>
   </section>
@@ -1124,7 +1131,7 @@ const CONFIG = {
      - feedBehold: identificador del feed de Behold (behold.so). Si está vacío,
        se muestran casillas de ejemplo en el borrador y, en la web publicada,
        solo el bloque con el botón. */
-  instagram: { usuario: "sofiaberlanga_", feedBehold: "" },
+  instagram: { usuario: "sofiaberlanga", feedBehold: "" },
 
   mostrarTestimonios: true,    // BORRADOR: textos de ejemplo. Antes de publicar, poner testimonios reales
   testimonios: [
@@ -1410,7 +1417,8 @@ iniciarPagina();
     var t = ['Reflexión', 'Pregunta para ti', 'Herramienta', 'Detrás de las sesiones', 'Del blog', 'Reflexión'];
     caja.innerHTML = t.map(function(x){ return '<div class="ig-post ejemplo"><span>' + x + '</span></div>'; }).join('');
   }
-  if (!cfg.feedBehold){ if (document.querySelector('meta[name="borrador"]')) ejemplo(); return; }
+  function sinFeed(){ caja.innerHTML = ''; sec.classList.add('ig--sin-feed'); }
+  if (!cfg.feedBehold){ if (document.querySelector('meta[name="borrador"]')) ejemplo(); else sinFeed(); return; }
   fetch('https://feeds.behold.so/' + cfg.feedBehold).then(function(r){ return r.json(); }).then(function(d){
     var posts = (d.posts || d || []).slice(0, 6);
     caja.innerHTML = posts.map(function(p){
@@ -1418,7 +1426,8 @@ iniciarPagina();
       var alt = (p.prunedCaption || p.caption || 'Publicación de Instagram').slice(0, 120).replace(/"/g, '&quot;');
       return '<a class="ig-post" href="' + p.permalink + '" target="_blank" rel="noopener"><img src="' + img + '" alt="' + alt + '" loading="lazy"></a>';
     }).join('');
-  }).catch(function(){ caja.innerHTML = ''; });
+    if (!posts.length) sinFeed();
+  }).catch(sinFeed);
 })();
 </script>
 </body>
