@@ -16,7 +16,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Sofía Berlanga · Psicología & Coaching laboral", "url": "https://sofiaberlanga.com/", "image": "https://sofiaberlanga.com/assets/sofia-quien-soy.webp", "logo": "https://sofiaberlanga.com/assets/logo-cacao.png", "description": "Coaching laboral 1:1 con base en psicología, para avanzar en tu carrera sin perderte por el camino. Online o en Barcelona. Primera llamada gratuita.", "inLanguage": "es", "areaServed": [{"@type": "City", "name": "Barcelona"}, {"@type": "Country", "name": "España"}], "address": {"@type": "PostalAddress", "addressLocality": "Barcelona", "addressCountry": "ES"}, "priceRange": "49 € por sesión", "founder": {"@type": "Person", "name": "Sofía Berlanga", "jobTitle": "Coach laboral", "sameAs": ["https://www.linkedin.com/in/sofiaberlanga/", "https://www.instagram.com/sofiaberlanga_/"]}, "sameAs": ["https://www.linkedin.com/in/sofiaberlanga/", "https://www.instagram.com/sofiaberlanga_/"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Sofía Berlanga · Psicología & Coaching laboral", "url": "https://sofiaberlanga.com/", "image": "https://sofiaberlanga.com/assets/sofia-quien-soy.webp", "logo": "https://sofiaberlanga.com/assets/logo-cacao.png", "description": "Coaching laboral 1:1 con base en psicología, para avanzar en tu carrera sin perderte por el camino. Online o en Barcelona. Primera llamada gratuita.", "inLanguage": "es", "areaServed": [{"@type": "City", "name": "Barcelona"}, {"@type": "Country", "name": "España"}], "address": {"@type": "PostalAddress", "addressLocality": "Barcelona", "addressCountry": "ES"}, "priceRange": "49 € por sesión", "founder": {"@type": "Person", "name": "Sofía Berlanga", "jobTitle": "Coach laboral", "sameAs": ["https://www.linkedin.com/in/sofiaberlanga/", "https://www.instagram.com/sofiaberlanga/"]}, "sameAs": ["https://www.linkedin.com/in/sofiaberlanga/", "https://www.instagram.com/sofiaberlanga/"]}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta name="description" content="Coaching laboral 1:1 con base en psicología, para avanzar en tu carrera sin perderte por el camino. Online o en Barcelona. Primera llamada gratuita.">
@@ -822,6 +822,25 @@ h2{line-height:1.06}
   .ig-post{flex:0 0 31%;scroll-snap-align:start;border-radius:8px}
 }
 </style>
+<style id="estilos-cierre">
+.cta-dos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,40px);max-width:1120px;margin:56px auto 0;text-align:left;align-items:start}
+.cta-dos .contacto{margin:0;max-width:none}
+.cta-dos > *{min-width:0}
+.cta-dos.sin-testimonios{grid-template-columns:1fr;max-width:620px}
+.cta-testimonios .eyebrow{justify-content:flex-start;margin-bottom:12px}
+.cta-testimonios h3{font-family:var(--serif);font-weight:400;text-transform:none;letter-spacing:-.01em;font-size:calc(var(--sub)*1.15px);line-height:1.2;color:var(--blanco);margin:0 0 22px}
+.cta-testimonios h3 em{color:var(--rosa-arena)}
+.cta-testimonios .carrusel{max-width:none;margin:0}
+.cta-testimonios .slide{padding:40px 36px 32px}
+.cta-testimonios .slide blockquote{font-size:clamp(1.05rem,1.35vw,1.2rem);line-height:1.5}
+.cta-testimonios .carrusel-ctrl button{background:transparent;border-color:rgba(255,255,255,.55);color:var(--blanco)}
+.cta-testimonios .dots button{background:rgba(255,255,255,.35)}
+.cta-testimonios .dots button.on{background:var(--blanco)}
+@media (max-width:900px){
+  .cta-dos{grid-template-columns:1fr}
+  .cta-testimonios .slide{padding:32px 22px 26px}
+}
+</style>
 </head>
 <body>
 
@@ -981,25 +1000,6 @@ h2{line-height:1.06}
     </div>
   </section>
 
-  <!-- 8 · TESTIMONIOS
-       Se generan desde CONFIG.testimonios (al final del archivo).
-       Si la lista está vacía, la sección se oculta sola. -->
-  <section class="testimonios" id="testimonios">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="eyebrow">Experiencias</div>
-        <h2>En palabras de<br><em>quienes ya dieron el paso.</em></h2>
-      </div>
-      <div class="carrusel reveal">
-        <div class="slides"><div class="track" id="track"></div></div>
-        <div class="carrusel-ctrl">
-          <button id="prev" aria-label="Testimonio anterior">←</button>
-          <div class="dots" id="dots"></div>
-          <button id="next" aria-label="Testimonio siguiente">→</button>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- 10 · CIERRE -->
   <section class="cta-final">
@@ -1018,6 +1018,22 @@ h2{line-height:1.06}
         <a href="https://wa.me/34646658181?text=Hola%20Sof%C3%ADa%2C%20he%20visto%20tu%20web%20y%20me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20el%20proceso%20de%20coaching." target="_blank" rel="noopener" class="btn btn--ghost" data-wa>Escríbeme por WhatsApp</a>
       </div>
 
+      <div class="cta-dos" id="ctaDos">
+      <!-- TESTIMONIOS: se generan desde CONFIG.testimonios. Si no hay, se ocultan
+           y el formulario queda centrado. -->
+      <div class="cta-testimonios" id="testimonios">
+        <div class="eyebrow">Experiencias</div>
+        <h3>En palabras de <em>quienes ya dieron el paso.</em></h3>
+        <div class="carrusel">
+          <div class="slides"><div class="track" id="track"></div></div>
+          <div class="carrusel-ctrl">
+            <button id="prev" aria-label="Testimonio anterior">←</button>
+            <div class="dots" id="dots"></div>
+            <button id="next" aria-label="Testimonio siguiente">→</button>
+          </div>
+        </div>
+      </div>
+
       <!-- FORMULARIO DE CONTACTO (se guarda en Google Sheets: ver CONFIG.formulario) -->
       <form class="contacto" id="contacto" name="contacto" method="POST">
         <p class="hp"><label>No rellenes este campo: <input name="web" tabindex="-1" autocomplete="off"></label></p>
@@ -1034,6 +1050,7 @@ h2{line-height:1.06}
         <button type="submit" class="btn">Enviar mensaje</button>
         <p class="contacto-estado" role="status" aria-live="polite"></p>
       </form>
+      </div>
     </div>
   </section>
 
@@ -1084,7 +1101,7 @@ h2{line-height:1.06}
       <li><a href="/como-te-acompano">Cómo te acompaño</a></li>
       <li><a href="#preguntas">Preguntas</a></li>
       <li><a href="/blog">Blog</a></li>
-      <li><a href="https://www.instagram.com/sofiaberlanga_/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.instagram.com/sofiaberlanga/" target="_blank" rel="noopener">Instagram</a></li>
     </ul>
     <small>© <span id="year"></span> Sofía Berlanga · Barcelona</small>
   </div>
@@ -1131,7 +1148,8 @@ const CONFIG = {
      - feedBehold: identificador del feed de Behold (behold.so). Si está vacío,
        se muestran casillas de ejemplo en el borrador y, en la web publicada,
        solo el bloque con el botón. */
-  instagram: { usuario: "sofiaberlanga", feedBehold: "" },
+  instagram: { usuario: "", feedBehold: "" },   // vacío = bloque oculto. Para activarlo: usuario "sofiaberlanga"
+ 
 
   mostrarTestimonios: true,    // BORRADOR: textos de ejemplo. Antes de publicar, poner testimonios reales
   testimonios: [
@@ -1229,7 +1247,7 @@ function setupReveal(){
   const sec = document.getElementById('testimonios');
   if (!sec) return;
   const lista = CONFIG.mostrarTestimonios === false ? [] : (CONFIG.testimonios || []).filter(t => t && t.texto);
-  if (!lista.length){ sec.hidden = true; return; }
+  if (!lista.length){ sec.hidden = true; const d = document.getElementById('ctaDos'); if (d) d.classList.add('sin-testimonios'); return; }
   const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const iniciales = n => String(n).split(/\s+/).filter(Boolean).slice(0,2).map(w => w[0]).join('').toUpperCase();
   const track = document.getElementById('track'), dots = document.getElementById('dots');
