@@ -1,5 +1,8 @@
 // Configuración de Cloudflare para la web de Sofía Berlanga.
 // La web (HTML, imágenes y vídeo) está en la carpeta "public".
+// Desde el 13 de diciembre de 2026, sofiaberlanga.com se publica en GitHub Pages
+// (ver .github/workflows/github-pages.yml). Cloudflare se usa solo para las
+// vistas previas en workers.dev: no añadir aquí el dominio.
 {
   "name": "sofiaberlanga",
   "compatibility_date": "2026-11-01",
@@ -7,9 +10,6 @@
     "directory": "./public",
     "html_handling": "auto-trailing-slash"
   },
-  "routes": [
-    { "pattern": "sofiaberlanga.com", "custom_domain": true }
-  ],
   "workers_dev": true,
   "previews": {}
 }
