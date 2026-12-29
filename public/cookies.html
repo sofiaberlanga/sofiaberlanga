@@ -33,20 +33,20 @@
 <style>
 :root{
   /* Paleta Sofía Berlanga */
-  --blanco:#FFFFFF;
-  --crema:#FAF8F5;
-  --lino:#EFE9DF;
-  --arena:#DFDACF;
-  --rosa-arena:#DAC5BB;
-  --mauve-pastel:#D1B1AB;
-  --mauve-claro:#BE9F9A;
-  --mauve:#B08E8B;
-  --mauve-medio:#977575;
-  --mauve-hondo:#7E5A5B;
-  --cacao:#4D403A;
-  --tinta:#262626;
+  --blanco:#FFFDFA;
+  --crema:#F9F3E7;
+  --lino:#EFE5D3;
+  --arena:#DCCDB6;
+  --rosa-arena:#DCCDB6;
+  --mauve-pastel:#BFA585;
+  --mauve-claro:#A39C90;
+  --mauve:#B5795A;
+  --mauve-medio:#7C5A42;
+  --mauve-hondo:#48110C;
+  --cacao:#3B2A23;
+  --tinta:#191A1D;
   --linea:var(--arena);
-  --sombra:0 20px 50px rgba(77,64,58,.10);
+  --sombra:0 20px 50px rgba(59,42,35,.10);
   --radio:24px;
   /* Tipografías de sistema: sin descargas, se ven en cualquier dispositivo */
   --serif:Georgia, "Times New Roman", Times, serif;
@@ -88,7 +88,7 @@ p + p{margin-top:1.1em}
 .micro{font-size:0.818rem;color:var(--cacao)}
 
 /* ---------- navegación ---------- */
-.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--crema) 88%, transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(126,90,91,.18)}
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--crema) 88%, transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(72,17,12,.18)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;height:78px}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
 .logo{height:32px;width:auto;display:block}
@@ -255,7 +255,7 @@ section{padding:clamp(calc(var(--sec)*.65px), calc(var(--sec)*.083vw), calc(var(
 .cta-final .contacto h3{text-transform:none;letter-spacing:0;line-height:1.2;font-family:var(--serif);font-weight:400;font-size:calc(var(--sub)*1.15px);color:var(--mauve-hondo);margin:0}
 .cta-final .contacto p.contacto-sub{margin:-6px 0 4px;max-width:none;color:var(--cacao);font-size:.95rem}
 .contacto label{display:grid;gap:6px;font-family:var(--sans);font-size:.85rem;font-weight:700;color:var(--cacao)}
-.contacto .opc{font-weight:400;color:var(--mauve-medio, #977575)}
+.contacto .opc{font-weight:400;color:var(--mauve-medio, #7C5A42)}
 .contacto input:not([type=checkbox]),.contacto textarea{font:inherit;font-weight:400;font-size:1rem;color:var(--tinta);background:var(--blanco);border:1px solid var(--arena);border-radius:12px;padding:12px 14px;width:100%;box-sizing:border-box}
 .contacto textarea{resize:vertical;min-height:110px}
 .contacto textarea::placeholder{color:#9a8f89;opacity:1}
@@ -602,16 +602,16 @@ footer .brand .logo + .brand-text{border-left-color:var(--mauve-hondo)}
 /* ---------- v31: banda con vídeo ---------- */
 .video-band{position:relative;overflow:hidden;padding:0;min-height:clamp(300px, 32vw, 420px);display:flex;align-items:center;background:var(--tinta)}
 .vb-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
-.vb-overlay{position:absolute;inset:0;background:rgba(38,38,38,.62)}
+.vb-overlay{position:absolute;inset:0;background:rgba(25,26,29,.62)}
 .vb-content{position:relative;z-index:1;width:100%;padding-top:72px;padding-bottom:72px}
 .vb-content p{max-width:none;font-family:var(--serif);font-style:italic;font-size:calc(var(--sub)*1.2px);line-height:1.4;color:var(--blanco)}
 .vb-content em{color:var(--rosa-arena)}
-@media (max-width: 680px){ .vb-overlay{background:rgba(38,38,38,.7)} }
+@media (max-width: 680px){ .vb-overlay{background:rgba(25,26,29,.7)} }
 /* ---------- v21: barra fija de reserva y "¿Te reconoces?" plegable (móvil) ---------- */
 .barra-movil{display:none}
 @media (max-width: 980px){
   .wa{display:none}
-  .barra-movil{display:flex;align-items:center;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(250,248,245,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--linea);transform:translateY(110%);transition:transform .35s ease}
+  .barra-movil{display:flex;align-items:center;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(249,243,231,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--linea);transform:translateY(110%);transition:transform .35s ease}
   .barra-movil.visible{transform:none}
   .barra-movil .btn{flex:1;justify-content:center;text-align:center;padding:13px 18px;font-size:.92rem}
   .barra-wa{flex:0 0 48px;height:48px;display:flex;align-items:center;justify-content:center;border:1px solid var(--linea);border-radius:99px;background:var(--blanco);color:var(--mauve-hondo)}
@@ -687,26 +687,26 @@ footer .brand .logo + .brand-text{border-left-color:var(--mauve-hondo)}
 
 
 /* ---------- panel de diseño (solo visible con #editar) ---------- */
-.ed-tab{position:fixed;left:20px;bottom:20px;z-index:1001;background:#262626;color:#fff;border:0;border-radius:99px;padding:12px 20px;font:700 13px/1 Arial,sans-serif;letter-spacing:.06em;cursor:pointer;box-shadow:0 20px 50px rgba(77,64,58,.18)}
-.ed-panel{position:fixed;top:0;right:0;bottom:0;width:340px;max-width:100%;z-index:1002;background:#fff;border-left:1px solid #DFDACF;box-shadow:-20px 0 50px rgba(0,0,0,.08);padding:20px 22px 30px;overflow-y:auto;font:14px/1.5 Arial,sans-serif;color:#262626;transform:translateX(105%);transition:transform .3s}
+.ed-tab{position:fixed;left:20px;bottom:20px;z-index:1001;background:#191A1D;color:#fff;border:0;border-radius:99px;padding:12px 20px;font:700 13px/1 Arial,sans-serif;letter-spacing:.06em;cursor:pointer;box-shadow:0 20px 50px rgba(59,42,35,.18)}
+.ed-panel{position:fixed;top:0;right:0;bottom:0;width:340px;max-width:100%;z-index:1002;background:#fff;border-left:1px solid #DCCDB6;box-shadow:-20px 0 50px rgba(0,0,0,.08);padding:20px 22px 30px;overflow-y:auto;font:14px/1.5 Arial,sans-serif;color:#191A1D;transform:translateX(105%);transition:transform .3s}
 .ed-panel.open{transform:none}
 .ed-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .ed-head strong{font:400 24px Georgia,serif}
-.ed-x{background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:#262626}
-.ed-nota{font-size:13px;color:#4D403A;margin-bottom:6px}
-.ed-panel h5{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7E5A5B;margin:20px 0 12px;padding-top:16px;border-top:1px solid #EFE9DF}
+.ed-x{background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:#191A1D}
+.ed-nota{font-size:13px;color:#3B2A23;margin-bottom:6px}
+.ed-panel h5{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#48110C;margin:20px 0 12px;padding-top:16px;border-top:1px solid #EFE5D3}
 .ed-row{display:block;margin-bottom:16px}
 .ed-row > span{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;margin-bottom:6px}
-.ed-row b{font-weight:700;color:#7E5A5B;white-space:nowrap}
-.ed-row input[type=range]{width:100%;accent-color:#7E5A5B}
+.ed-row b{font-weight:700;color:#48110C;white-space:nowrap}
+.ed-row input[type=range]{width:100%;accent-color:#48110C}
 .ed-sw{display:flex;flex-wrap:wrap;gap:6px}
-.ed-sw button{width:22px;height:22px;border-radius:50%;border:1px solid #DFDACF;cursor:pointer;padding:0}
-.ed-sw button.on{outline:2px solid #262626;outline-offset:2px}
+.ed-sw button{width:22px;height:22px;border-radius:50%;border:1px solid #DCCDB6;cursor:pointer;padding:0}
+.ed-sw button.on{outline:2px solid #191A1D;outline-offset:2px}
 .ed-btns{display:grid;gap:8px;margin-top:24px}
-.ed-b{padding:12px;border-radius:99px;border:1px solid #7E5A5B;background:#fff;color:#7E5A5B;font:700 13.5px Arial,sans-serif;cursor:pointer}
-.ed-prim{background:#7E5A5B;color:#fff}
-.ed-link{border:0;text-decoration:underline;font-weight:400;color:#4D403A}
-.ed-txt{width:100%;height:220px;margin-top:10px;font:12px/1.5 monospace;padding:8px;border:1px solid #DFDACF;border-radius:8px}
+.ed-b{padding:12px;border-radius:99px;border:1px solid #48110C;background:#fff;color:#48110C;font:700 13.5px Arial,sans-serif;cursor:pointer}
+.ed-prim{background:#48110C;color:#fff}
+.ed-link{border:0;text-decoration:underline;font-weight:400;color:#3B2A23}
+.ed-txt{width:100%;height:220px;margin-top:10px;font:12px/1.5 monospace;padding:8px;border:1px solid #DCCDB6;border-radius:8px}
 </style>
 
 <!-- AJUSTES DE DISEÑO
@@ -725,9 +725,9 @@ footer .brand .logo + .brand-text{border-left-color:var(--mauve-hondo)}
   --sec:60;
   --radio:24px;
   --foto-movil:.38;
-  --mauve-hondo:#7E5A5B;
-  --crema:#FAF8F5;
-  --tinta:#262626;
+  --mauve-hondo:#48110C;
+  --crema:#F9F3E7;
+  --tinta:#191A1D;
 }
 </style>
 <style id="titulos-v24">
@@ -782,7 +782,7 @@ h2{line-height:1.06}
 
 /* v30: subrayado que se dibuja bajo "Y conocerte lo cambia todo." */
 .frase-puente .fd-b{display:inline;opacity:0;transform:none;padding-bottom:5px;
-  background-image:linear-gradient(rgba(126,90,91,.6), rgba(126,90,91,.6));background-repeat:no-repeat;background-position:0 100%;background-size:0% 1.5px;
+  background-image:linear-gradient(rgba(72,17,12,.6), rgba(72,17,12,.6));background-repeat:no-repeat;background-position:0 100%;background-size:0% 1.5px;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;
   transition:opacity .9s ease .55s, background-size 1.2s ease 1.3s}
 .frase-puente .reveal.in .fd-b{opacity:1;background-size:100% 1.5px}
@@ -790,6 +790,12 @@ h2{line-height:1.06}
 @media (max-width: 600px){ .solo-movil{display:inline} }
 .frase-disfrutar{padding-bottom:clamp(40px, 5vw, 72px)}
 @media (prefers-reduced-motion: reduce){ .frase-puente .fd-b{opacity:1;background-size:100% 1.5px;transition:none} }
+</style>
+<style id="paleta-vino">
+:root{--arcilla:#B5795A;--teja:#7A2E22}
+.eyebrow::after{background:var(--arcilla)}
+.h1-b{color:var(--mauve-hondo)}
+.btn:hover,.cta-final .contacto .btn:hover{background:var(--teja);border-color:var(--teja)}
 </style>
 </head>
 <body>
@@ -1089,7 +1095,7 @@ iniciarPagina();
     {k:'crema',       t:'Fondo principal'},
     {k:'tinta',       t:'Texto y bloques oscuros'}
   ];
-  const PALETA = ['#FFFFFF','#FAF8F5','#EFE9DF','#DFDACF','#DAC5BB','#D1B1AB','#BE9F9A','#B08E8B','#977575','#7E5A5B','#4D403A','#262626'];
+  const PALETA = ['#FFFDFA','#F9F3E7','#EFE5D3','#DCCDB6','#DCCDB6','#BFA585','#A39C90','#B5795A','#7C5A42','#48110C','#3B2A23','#191A1D'];
   const styleEl = document.getElementById('ajustes');
   const cs = getComputedStyle(document.documentElement);
   const val = {};
